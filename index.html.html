@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feriados 2027 en Chile: calendario, fines de semana largos y días puente</title>
+<meta name="description" content="Los 17 feriados de Chile en 2027, el próximo feriado con cuenta regresiva, los fines de semana largos y los días puente para planificar tus vacaciones. Descarga el calendario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F7;--ink:#10202E;--mut:#52626F;--card:#fff;--line:#D9E1E7;--hol:#C4122F;--sand:#F0A500;--sand2:#FFD36B;--wk:#E4EAEE;--b2:#FFE9B3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{padding:18px 0;border-bottom:1px solid var(--line);background:var(--card)}
+header.top b{font-weight:800;font-size:1.05rem}
+.hero{padding:40px 0 26px}
+.hero p.k{margin:0 0 4px;color:var(--mut)}
+.hero h1{margin:0;font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.hero .name{font-size:1.25rem;margin:8px 0 2px;font-weight:600}
+.hero .left{display:inline-block;margin-top:10px;background:var(--hol);color:#fff;padding:6px 14px;border-radius:99px;font-weight:600}
+.hero .note{color:var(--mut);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.chip b{font-size:1.4rem;font-weight:800;margin-right:6px}
+button.ics{margin-top:16px;font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+button.ics:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+h2{font-size:1.55rem;margin:38px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 18px;font-size:.95rem}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid var(--line)}
+.sw.h{background:var(--hol);border-color:var(--hol)}
+.sw.s{background:repeating-linear-gradient(45deg,var(--sand) 0 4px,var(--sand2) 4px 8px);border-color:var(--sand)}
+.sw.b{background:var(--b2);border:1px dashed var(--sand)}
+.sw.w{background:var(--wk)}
+.sw.d{background:#fff}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.m h3{margin:0 0 8px;font-size:1.05rem;font-weight:800}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.82rem}
+.g .dh{color:var(--mut);font-weight:600;padding-bottom:3px}
+.g i{font-style:normal;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#fff}
+.g i.w{background:var(--wk);color:var(--mut)}
+.g i.h{background:var(--hol);color:#fff;font-weight:800}
+.g i.s{background:repeating-linear-gradient(45deg,var(--sand) 0 4px,var(--sand2) 4px 8px);font-weight:800}
+.g i.b{background:var(--b2);outline:1px dashed var(--sand);outline-offset:-1px;font-weight:600}
+.g i.today{box-shadow:0 0 0 2px var(--ink)}
+.lw{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lw li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--hol);border-radius:8px;padding:10px 14px}
+.lw small{display:block;color:var(--mut)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:.8rem;padding:2px 9px;border-radius:99px;background:var(--wk);margin-right:4px}
+.tag.i{background:#FBD9DF;color:#7A0A1D}
+.fine{color:var(--mut);font-size:.92rem}
+footer{margin:44px 0 30px;padding-top:18px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Feriados Chile</b></div></header>
+<main class="wrap">
+
+<section class="hero" aria-live="polite">
+  <p class="k">Próximo feriado</p>
+  <h1 id="hDate">…</h1>
+  <p class="name" id="hName"></p>
+  <span class="left" id="hLeft"></span>
+  <p class="note" id="hNote"></p>
+  <div class="chips" id="chips"></div>
+  <button class="ics" id="icsBtn" type="button">Agregar los feriados a mi calendario</button>
+</section>
+
+<section>
+  <h2>Calendario 2027 con días puente</h2>
+  <p class="sub">Un día sándwich es un día hábil entre un feriado y el fin de semana: pides solo ese día y descansas de corrido.</p>
+  <div class="legend">
+    <span><i class="sw h"></i>Feriado</span>
+    <span><i class="sw s"></i>Día sándwich</span>
+    <span><i class="sw b"></i>Puente de 2 días</span>
+    <span><i class="sw w"></i>Fin de semana</span>
+    <span><i class="sw d"></i>Día hábil</span>
+  </div>
+  <p class="fine" id="sandNote"></p>
+  <div class="months" id="months"></div>
+</section>
+
+<section>
+  <h2>Fines de semana largos 2027</h2>
+  <p class="sub">Tres o más días libres seguidos que incluyen al menos un feriado.</p>
+  <ul class="lw" id="lw"></ul>
+</section>
+
+<section>
+  <h2>Todos los feriados de Chile en 2027</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Fecha</th><th>Día</th><th>Feriado</th><th>Detalle</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <p class="fine">Además hay dos feriados que no son nacionales: el 7 de junio en la Región de Arica y Parinacota y el 20 de agosto en Chillán y Chillán Viejo.</p>
+</section>
+
+<footer class="fine">
+  Fechas según la Ley 2.977 y sus modificaciones, la Ley 20.983 (viernes 17 de septiembre) y la Ley 21.357 (Día Nacional de los Pueblos Indígenas). Confirma siempre en una fuente oficial antes de planificar un trámite o un viaje.
+</footer>
+</main>
+
+<script>
+/*LOGIC*/
+const H=[
+["2026-12-25","Navidad",1],
+["2027-01-01","Año Nuevo",1],
+["2027-03-26","Viernes Santo",0],
+["2027-03-27","Sábado Santo",0],
+["2027-05-01","Día del Trabajo",1],
+["2027-05-21","Día de las Glorias Navales",0],
+["2027-06-21","Día Nacional de los Pueblos Indígenas",0],
+["2027-06-28","San Pedro y San Pablo",0],
+["2027-07-16","Virgen del Carmen",0],
+["2027-08-15","Asunción de la Virgen",0],
+["2027-09-17","Feriado adicional de Fiestas Patrias",0],
+["2027-09-18","Independencia Nacional",1],
+["2027-09-19","Día de las Glorias del Ejército",1],
+["2027-10-11","Encuentro de Dos Mundos",0],
+["2027-10-31","Día de las Iglesias Evangélicas y Protestantes",0],
+["2027-11-01","Día de Todos los Santos",0],
+["2027-12-08","Inmaculada Concepción",0],
+["2027-12-25","Navidad",1]
+];
+const YEAR=2027;
+const P=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const K=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const hm=new Map(H.map(([k,n,i])=>[k,{n,i}]));
+const isH=d=>hm.has(K(d));
+const isW=d=>d.getDay()%6===0;
+const off=d=>isH(d)||isW(d);
+function kind(d){
+  if(isH(d))return"h";
+  if(isW(d))return"w";
+  if(off(add(d,-1))&&off(add(d,1))&&(isH(add(d,-1))||isH(add(d,1))))return"s";
+  if([-2,-1,1,2].some(o=>{const x=add(d,o);return x.getDay()===3&&isH(x)}))return"b";
+  return"d";
+}
+function longWeekends(){
+  const out=[];let d=new Date(YEAR,0,1),end=new Date(YEAR,11,31);
+  while(d<=end){
+    if(off(d)){
+      let s=d,e=d,hs=[];
+      while(off(e)&&e<=end){if(isH(e))hs.push(hm.get(K(e)).n);e=add(e,1)}
+      const last=add(e,-1),len=Math.round((last-s)/864e5)+1;
+      if(len>=3&&hs.length)out.push({s,e:last,len,hs});
+      d=e;
+    }else d=add(d,1);
+  }
+  return out;
+}
+function stats(){
+  const yh=H.filter(h=>h[0].startsWith(YEAR));
+  let sand=0;for(let d=new Date(YEAR,0,1);d.getFullYear()===YEAR;d=add(d,1))if(kind(d)==="s")sand++;
+  return{total:yh.length,hab:yh.filter(h=>!isW(P(h[0]))).length,lw:longWeekends().length,sand};
+}
+/*END*/
+
+const fmt=(d,o)=>d.toLocaleDateString("es-CL",o);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+// Próximo feriado
+(function(){
+  const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const next=H.map(h=>({d:P(h[0]),n:h[1]})).find(h=>h.d>=today);
+  const $=id=>document.getElementById(id);
+  if(!next){$("hDate").textContent="Sin feriados cargados";$("hName").textContent="Vuelve pronto: estamos actualizando el calendario.";$("hLeft").style.display="none";return}
+  const diff=Math.round((next.d-today)/864e5);
+  $("hDate").textContent=cap(fmt(next.d,{weekday:"long",day:"numeric",month:"long"}));
+  $("hName").textContent=next.n;
+  $("hLeft").textContent=diff===0?"Es hoy":diff===1?"Es mañana":"Faltan "+diff+" días";
+  $("hNote").textContent=isW(next.d)?"Cae en fin de semana: no suma un día libre.":"";
+})();
+
+// Estadísticas
+(function(){
+  const s=stats();
+  document.getElementById("chips").innerHTML=
+    [[s.total,"feriados"],[s.hab,"caen en día hábil"],[s.lw,"fines de semana largos"],[s.sand,"días sándwich"]]
+    .map(([n,l])=>'<div class="chip"><b>'+n+'</b>'+l+'</div>').join("");
+  if(!s.sand)document.getElementById("sandNote").textContent="En "+YEAR+" ningún feriado cae martes o jueves, así que no hay días sándwich. El miércoles 8 de diciembre sí permite un puente de 2 días: pide lunes y martes, o jueves y viernes, y descansas 5 días seguidos.";
+})();
+
+// Calendario
+(function(){
+  const meses=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const t=new Date(),todayK=K(t);
+  const tips={h:null,s:"Día sándwich: pide este día y descansa de corrido",b:"Puente de 2 días junto al feriado del miércoles"};
+  let html="";
+  for(let m=0;m<12;m++){
+    const first=new Date(YEAR,m,1),lead=(first.getDay()+6)%7,days=new Date(YEAR,m+1,0).getDate();
+    let g="LMMJVSD".split("").map(c=>'<div class="dh">'+c+'</div>').join("")+"<span></span>".repeat(lead);
+    for(let d=1;d<=days;d++){
+      const dt=new Date(YEAR,m,d),k=kind(dt),title=k==="h"?hm.get(K(dt)).n:tips[k]||"";
+      g+='<i class="'+k+(K(dt)===todayK?" today":"")+'"'+(title?' title="'+title+'" aria-label="'+d+": "+title+'"':"")+'>'+d+'</i>';
+    }
+    html+='<div class="m"><h3>'+meses[m]+'</h3><div class="g">'+g+'</div></div>';
+  }
+  document.getElementById("months").innerHTML=html;
+})();
+
+// Fines de semana largos
+document.getElementById("lw").innerHTML=longWeekends().map(x=>{
+  const a=fmt(x.s,{weekday:"short",day:"numeric",month:"short"}),b=fmt(x.e,{weekday:"short",day:"numeric",month:"short"});
+  return"<li><b>"+a+" al "+b+"</b> · "+x.len+" días<small>"+x.hs.join(", ")+"</small></li>";
+}).join("");
+
+// Tabla
+document.getElementById("tb").innerHTML=H.filter(h=>h[0].startsWith(YEAR)).map(([k,n,i])=>{
+  const d=P(k),w=isW(d);
+  return"<tr><td>"+fmt(d,{day:"numeric",month:"long"})+"</td><td>"+cap(fmt(d,{weekday:"long"}))+"</td><td>"+n+"</td><td>"+
+    (i?'<span class="tag i">Irrenunciable</span>':"")+(w?'<span class="tag">Cae en fin de semana</span>':"")+"</td></tr>";
+}).join("");
+
+// Descarga .ics
+document.getElementById("icsBtn").addEventListener("click",()=>{
+  const z=n=>String(n).padStart(2,"0"),c=d=>d.getFullYear()+z(d.getMonth()+1)+z(d.getDate());
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Feriados Chile//ES","CALSCALE:GREGORIAN","X-WR-CALNAME:Feriados Chile"];
+  H.forEach(([k,n])=>{const d=P(k);L.push("BEGIN:VEVENT","UID:"+k+"@feriados-chile","DTSTAMP:20261214T000000Z","DTSTART;VALUE=DATE:"+c(d),"DTEND;VALUE=DATE:"+c(add(d,1)),"SUMMARY:"+n,"TRANSP:TRANSPARENT","END:VEVENT")});
+  L.push("END:VCALENDAR");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));
+  a.download="feriados-chile-2027.ics";document.body.appendChild(a);a.click();a.remove();
+});
+</script>
+</body>
+</html>
