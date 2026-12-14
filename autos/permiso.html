@@ -1,0 +1,12 @@
+<!doctype html><html lang=es><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Calculadora de permiso de circulación</title><meta name=description content='Estima el valor del permiso de circulación según la tasación fiscal del vehículo.'><link rel=stylesheet href=style.css></head><body><header><a href="index.html">Autos Chile</a><a href="restriccion.html">Restricción</a><a href="permiso.html">Permiso</a><a href="guias.html">Guías y trámites</a></header><main>
+<h1>Calculadora de permiso de circulación</h1><div class="card">
+<label>Tasación fiscal (CLP, ver en sii.cl)</label><br><input id=t type=number placeholder="8000000"> <button onclick="c()">Calcular</button>
+<div class=res id=r></div>
+<small>Estimación: tasa por tramos aproximada (1% / 2% / 3%) más derecho de aseo y otros cobros municipales que varían por comuna. El valor final lo fija tu municipalidad.</small></div>
+<script>
+function c(){const t=+document.getElementById('t').value;const r=document.getElementById('r');
+if(!t){r.textContent='Ingresa la tasación.';return}
+const tasa=t<=4e6?0.01:t<=8e6?0.02:0.03;
+r.textContent='Permiso estimado: $'+Math.round(t*tasa).toLocaleString('es-CL')+' CLP (tasa '+tasa*100+'%)'}
+</script>
+<div class="ad">Espacio publicitario</div></main><footer>Información referencial; verifica siempre en los sitios oficiales. No afiliado al Gobierno.</footer></body></html>
